@@ -1,0 +1,82 @@
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Editor de Documentos</title>
+
+<style>
+body{
+font-family: Arial;
+background:#f2f2f2;
+text-align:center;
+}
+
+.seccion{
+background:white;
+margin:20px auto;
+padding:20px;
+width:70%;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+textarea{
+width:90%;
+height:200px;
+}
+
+button{
+padding:10px 20px;
+margin:10px;
+font-size:16px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Editor para Documentos</h1>
+
+<div class="seccion">
+<h2>Escribir documento</h2>
+<textarea id="editor" placeholder="Escribe tu documento aquí..."></textarea>
+</div>
+
+<div class="seccion">
+<h2>Importar / Exportar</h2>
+
+<input type="file" id="archivo">
+<br><br>
+
+<button onclick="importar()">Importar documento</button>
+<button onclick="exportar()">Exportar documento</button>
+</div>
+
+<script>
+
+function exportar(){
+let texto=document.getElementById("editor").value
+let archivo=new Blob([texto],{type:"text/plain"})
+let link=document.createElement("a")
+link.href=URL.createObjectURL(archivo)
+link.download="documento.txt"
+link.click()
+}
+
+function importar(){
+let archivo=document.getElementById("archivo").files[0]
+let lector=new FileReader()
+
+lector.onload=function(e){
+document.getElementById("editor").value=e.target.result
+}
+
+lector.readAsText(archivo)
+}
+
+</script>
+
+</body>
+</html>
